@@ -17,6 +17,7 @@ npm test                    # vitest: auth, attempt, scoring and visibility rule
 | `VITE_API_BASE_URL` | Django API base, e.g. `http://127.0.0.1:8000/api/v1` |
 | `VITE_USE_MOCK_DATA` | `true` = every service uses `src/mocks`; `false` = every service calls Django |
 | `VITE_APP_NAME` | Display name |
+| `VITE_UNIVERSITY_NAME` | Institutional name (auto-injected by `vite.config.ts` from `launcher/university.config.json` when present) |
 | `VITE_DEFAULT_TIMEZONE` | Display timezone (default `Asia/Kolkata`) |
 
 `VITE_*` values are public. Never put secrets in them. Add the dev server origin to Django's `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS`.

@@ -169,8 +169,13 @@ backend/
 
 ## Connecting the React Frontend
 
-Set `VITE_USE_MOCK_DATA=false` in `Frontend/.env` and ensure `VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1`
+Set `VITE_USE_MOCK_DATA=false` in `frontend/.env` and ensure `VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1`
 (or whichever host/port the backend runs on). No frontend code changes are required.
+
+## Additional Management Commands
+
+- `python manage.py sync_university_name` — syncs `university_name` from `launcher/university.config.json` into `InstitutionSettings`.
+- `python manage.py auto_submit_expired` — auto-submits expired in-progress exam attempts (safe for scheduled/cron execution).
 
 ---
 
