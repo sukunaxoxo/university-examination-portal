@@ -1,0 +1,51 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+venv/
+env/
+
+# Databases & backups
+*.sqlite3
+*.db
+backend/db.sqlite3
+database/backups/
+
+# Environment & local instance configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+launcher/university.config.json
+
+# Logs & runtime state
+logs/
+*.log
+.runtime/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Frontend build & framework caches
+frontend/dist/
+frontend/dist-ssr/
+frontend/.output/
+frontend/.vinxi/
+frontend/.tanstack/
+frontend/.nitro/
+frontend/.wrangler/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
