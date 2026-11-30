@@ -9,7 +9,7 @@ function readBool(value: unknown, fallback: boolean): boolean {
 export const appConfig = {
   appName: (env["VITE_APP_NAME"] as string | undefined) ?? "University Examination Portal",
   apiBaseUrl: ((env["VITE_API_BASE_URL"] as string | undefined) ?? "/api/v1").replace(/\/$/, ""),
-  useMockData: readBool(env["VITE_USE_MOCK_DATA"], true),
+  useMockData: readBool(env["VITE_USE_MOCK_DATA"], Boolean(env.DEV)),
   timezone: (env["VITE_DEFAULT_TIMEZONE"] as string | undefined) ?? "Asia/Kolkata",
   isDev: Boolean(env.DEV),
   mockLatencyMs: 280,

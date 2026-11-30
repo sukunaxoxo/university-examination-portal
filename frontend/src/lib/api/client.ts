@@ -16,7 +16,14 @@ function readCookie(name: string): string | null {
 }
 
 export function buildUrl(path: string, params?: ListParams): string {
-  const url = `${appConfig.apiBaseUrl}${path.startsWith("/") ? path : `/${path}`}`;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  // On SSR/server functions, prefer Vercel's runtime service binding (BACKEND_URL) when present.
+  const serverOrigin =
+    typeof window === "undefined" && typeof process !== "undefined"
+      ? process.env?.["BACKEND_URL"]?.replace(/\/$/, "")
+      : undefined;
+  const base = serverOrigin ? `${serverOrigin}/api/v1` : appConfig.apiBaseUrl;
+  const url = `${base}${cleanPath}`;
   if (!params) return url;
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "" && v !== "ALL") qs.set(k, String(v));

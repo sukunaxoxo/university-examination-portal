@@ -9,8 +9,24 @@ env = environ.Env()
 
 DEBUG = False
 
-# Production ALLOWED_HOSTS MUST be provided via the environment (comma-separated list)
-ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
+# Production ALLOWED_HOSTS MUST be provided via the environment (comma-separated list),
+# or inferred on Vercel from VERCEL_URL / VERCEL_PROJECT_PRODUCTION_URL.
+import os  # noqa: E402
+
+ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
+for _vercel_host in (
+    os.environ.get("VERCEL_URL"),
+    os.environ.get("VERCEL_PROJECT_PRODUCTION_URL"),
+):
+    if _vercel_host and _vercel_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_vercel_host)
+
+if os.environ.get("VERCEL"):
+    _vercel_origins = [f"https://{h}" for h in ALLOWED_HOSTS if h and not h.startswith(".")]
+    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([*CSRF_TRUSTED_ORIGINS, *_vercel_origins]))  # noqa: F405
+    CORS_ALLOWED_ORIGINS = list(dict.fromkeys([*CORS_ALLOWED_ORIGINS, *_vercel_origins]))  # noqa: F405
+    if not os.environ.get("FRONTEND_BASE_URL") and _vercel_origins:
+        FRONTEND_BASE_URL = _vercel_origins[-1]
 
 # ---------------------------------------------------------------------------
 # Security hardening (HTTPS-only)
