@@ -41,6 +41,7 @@ A full-stack, role-based university examination management system built with **D
 
 | Document | Contents |
 | :--- | :--- |
+| [Master Engineering Specification](docs/ENGINEERING_SPECIFICATION.md) | Exhaustive end-to-end engineering spec (architecture, DB, API, launcher, workflows, security) |
 | [Software Requirements Specification (SRS)](docs/SRS.md) | Functional & non-functional requirements, RBAC matrix, exam lifecycle & scoring rules |
 | [System & Technical Design Document (SDD / TDD)](docs/SDD_TDD.md) | Architecture, Django app breakdown, auth/CSRF flow, snapshot immutability, Decimal evaluation |
 | [User Interface Requirements & Design (UIRD)](docs/UIRD.md) | Design system, role color coding, portal layouts & screens with screenshots |
