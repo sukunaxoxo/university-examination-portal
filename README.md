@@ -35,6 +35,12 @@ A full-stack, role-based university examination management system built with **D
 | :---: | :---: |
 | ![Student Dashboard](screenshots/21_student_dashboard.png) | ![Available Examinations](screenshots/22_student_exams.png) |
 
+### Current local preview
+
+![University portal local homepage](screenshots/local-homepage.png)
+
+Captured with the frontend's mock-data mode enabled; backend authentication and exam workflows were not represented by this preview.
+
 ---
 
 ## Documentation (`docs/`)
