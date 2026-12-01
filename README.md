@@ -25,7 +25,7 @@ A full-stack, role-based university examination management system built with **D
 
 | Portal Selector | Administrator Sign-In |
 | :---: | :---: |
-| ![Portal Selector](screenshots/01b_portals.png) | ![Administrator Sign-In](screenshots/02a_login_admin.png) |
+| ![Portal Selector](screenshots/01_home.png) | ![Administrator Sign-In](screenshots/02a_login_admin.png) |
 
 | Administrator Dashboard | Faculty Dashboard |
 | :---: | :---: |
